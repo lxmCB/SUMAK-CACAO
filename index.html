@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Sandalias Artesanales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .product-image { transition: transform 0.5s ease-in-out; }
+        .color-dot.active { ring: 2px offset 2px; ring-color: #374151; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-stone-50/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-bold tracking-tighter serif italic">AURA</div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+                <a href="#" class="hover:text-stone-500 transition">Colección</a>
+                <a href="#detalles" class="hover:text-stone-500 transition">Detalles</a>
+                <a href="#contacto" class="hover:text-stone-500 transition">Contacto</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 hover:bg-stone-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="relative p-2 hover:bg-stone-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="absolute top-0 right-0 bg-stone-900 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">1</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+            
+            <!-- Imagen del Producto -->
+            <div class="relative group order-2 lg:order-1">
+                <div class="absolute inset-0 bg-stone-200 rounded-3xl -rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
+                <img id="mainImage" 
+                     src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Sandalia Aura en cuero natural" 
+                     class="relative z-10 w-full aspect-square object-cover rounded-3xl shadow-xl product-image"
+                     onerror="this.src='https://via.placeholder.com/800?text=Sandalia+Artesanal'">
+                
+                <!-- Miniaturas -->
+                <div class="flex justify-center mt-6 space-x-4">
+                    <button onclick="changeColor('natural')" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-stone-900">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Vista Natural">
+                    </button>
+                    <button onclick="changeColor('negro')" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-stone-400">
+                        <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Vista Negro">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Información del Producto -->
+            <div class="order-1 lg:order-2 space-y-8">
+                <div>
+                    <span class="text-sm font-semibold tracking-widest text-stone-500 uppercase">Edición Verano 2024</span>
+                    <h1 class="text-5xl md:text-6xl font-bold serif mt-2 leading-tight">Sandalia Nómada <br> <span class="italic font-normal">Cuero Natural</span></h1>
+                    <p class="text-2xl mt-4 font-light text-stone-600">$129.00</p>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-stone-600 leading-relaxed max-w-md">
+                        Inspirada en las costas mediterráneas. Fabricada artesanalmente con cuero de curtición vegetal y una suela ergonómica de corcho que se adapta a tu pisada.
+                    </p>
+                </div>
+
+                <!-- Opciones -->
+                <div class="space-y-6">
+                    <!-- Tallas -->
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider">Seleccionar Talla (EU)</span>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button class="w-12 h-12 flex items-center justify-center border border-stone-300 rounded hover:border-stone-900 transition">36</button>
+                            <button class="w-12 h-12 flex items-center justify-center border border-stone-300 rounded hover:border-stone-900 transition">37</button>
+                            <button class="w-12 h-12 flex items-center justify-center border border-stone-900 bg-stone-900 text-white rounded transition font-bold">38</button>
+                            <button class="w-12 h-12 flex items-center justify-center border border-stone-300 rounded hover:border-stone-900 transition">39</button>
+                            <button class="w-12 h-12 flex items-center justify-center border border-stone-300 rounded hover:border-stone-900 transition">40</button>
+                        </div>
+                    </div>
+
+                    <!-- Colores -->
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider">Color</span>
+                        <div class="flex space-x-3 mt-3">
+                            <button onclick="changeColor('natural')" class="w-8 h-8 rounded-full bg-[#D2B48C] border-2 border-white ring-2 ring-stone-900"></button>
+                            <button onclick="changeColor('negro')" class="w-8 h-8 rounded-full bg-[#1c1c1c] border-2 border-white ring-1 ring-stone-200"></button>
+                            <button onclick="changeColor('oliva')" class="w-8 h-8 rounded-full bg-[#556B2F] border-2 border-white ring-1 ring-stone-200"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button class="flex-1 bg-stone-900 text-white py-4 px-8 rounded-full font-semibold hover:bg-stone-800 transition-all transform hover:scale-[1.02]">
+                        Añadir al carrito
+                    </button>
+                    <button class="p-4 border border-stone-300 rounded-full hover:bg-stone-100 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Características -->
+    <section id="detalles" class="bg-white py-24 px-6 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold serif italic">Diseñada para durar</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>
+                    </div>
+                    <h3 class="font-bold uppercase tracking-widest text-sm">Resistente al Agua</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Cuero tratado con aceites naturales para resistir la humedad del verano.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+                    </div>
+                    <h3 class="font-bold uppercase tracking-widest text-sm">Suela Anatómica</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Plantilla de corcho y látex que memoriza la forma de tu pie.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="m9 11 1 9"></path><path d="m15 11-1 9"></path></svg>
+                    </div>
+                    <h3 class="font-bold uppercase tracking-widest text-sm">Sostenibilidad</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Materiales 100% biodegradables y producción de km cero.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Breves -->
+    <section class="py-24 px-6 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <blockquote class="text-3xl md:text-4xl font-light italic leading-snug serif text-stone-800">
+                    "Son las sandalias más cómodas que he tenido nunca. El diseño es minimalista y combinan con todo."
+                </blockquote>
+                <div class="mt-6 flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-stone-300 rounded-full"></div>
+                    <div>
+                        <p class="font-bold text-sm">Elena Martínez</p>
+                        <p class="text-xs text-stone-400">Cliente Verificada</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1560343060-c19261da5881?q=80&w=400&auto=format&fit=crop" class="rounded-2xl grayscale hover:grayscale-0 transition duration-500" alt="Detalle sandalia">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=400&auto=format&fit=crop" class="rounded-2xl mt-8 grayscale hover:grayscale-0 transition duration-500" alt="Sandalias en playa">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-stone-900 text-stone-400 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="space-y-6">
+                <div class="text-2xl font-bold tracking-tighter serif italic text-white">AURA</div>
+                <p class="text-sm">Artesanía y diseño contemporáneo. Hecho a mano con amor en España.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-6">Explorar</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Hombres</a></li>
+                    <li><a href="#" class="hover:text-white transition">Mujeres</a></li>
+                    <li><a href="#" class="hover:text-white transition">Accesorios</a></li>
+                    <li><a href="#" class="hover:text-white transition">Nuestra Historia</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-6">Ayuda</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Envíos</a></li>
+                    <li><a href="#" class="hover:text-white transition">Devoluciones</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cuidado del Cuero</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-6">Newsletter</h4>
+                <p class="text-sm mb-4">Suscríbete para recibir un 10% de descuento.</p>
+                <form class="flex border-b border-stone-700 pb-2">
+                    <input type="email" placeholder="Tu email" class="bg-transparent border-none focus:ring-0 text-sm flex-1 outline-none">
+                    <button type="submit" class="text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-stone-800 text-[10px] uppercase tracking-[0.2em] flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p>© 2024 Aura Footwear. Todos los derechos reservados.</p>
+            <div class="flex space-x-6">
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">TikTok</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function changeColor(color) {
+            const mainImg = document.getElementById('mainImage');
+            
+            // Simulación de cambio de imagen según color
+            // En una app real, aquí cargarías las URLs específicas
+            mainImg.style.opacity = '0';
+            
+            setTimeout(() => {
+                if (color === 'negro') {
+                    mainImg.src = "https://images.unsplash.com/photo-1603487742131-4160ec999306?q=80&w=1000&auto=format&fit=crop";
+                } else if (color === 'natural') {
+                    mainImg.src = "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1000&auto=format&fit=crop";
+                } else {
+                    mainImg.src = "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=1000&auto=format&fit=crop";
+                }
+                mainImg.style.opacity = '1';
+            }, 300);
+
+            // Mostrar mensaje simple
+            console.log("Cambiando a color: " + color);
+        }
+
+        // Efecto scroll para el navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
